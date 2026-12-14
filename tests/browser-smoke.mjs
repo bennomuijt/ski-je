@@ -51,6 +51,34 @@ await add('open real published app and load route UI',async()=>{
  });
  assert.ok(await page.locator('#create').isVisible());
 });
+await add('FIS safety rules open, translate and close on mobile',async()=>{
+ const button=page.locator('#open-piste-rules'),dialog=page.locator('#piste-rules-modal'),items=dialog.locator('#piste-rules-list li');
+ const originalLanguage=await page.evaluate(()=>window.SKILanguage.get());
+ try{
+  assert.equal(await dialog.isVisible(),false);
+  await button.click();
+  assert.ok(await dialog.isVisible());
+  assert.equal(await items.count(),10);
+  const dutch=await items.allTextContents();
+  for(const lang of ['en','de','fr','es','zh','pl','da']){
+   await page.evaluate(lang=>window.SKILanguage.set(lang),lang);
+   const translated=await items.allTextContents();
+   assert.equal(translated.length,10,lang);
+   assert.ok(translated.every((t,i)=>t.trim()&&t!==dutch[i]),lang);
+  }
+  await page.evaluate(()=>window.SKILanguage.set('nl'));
+  assert.deepEqual(await items.allTextContents(),dutch);
+  await dialog.locator('[data-close="piste-rules-modal"]').click();
+  assert.equal(await dialog.isVisible(),false);
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'open-piste-rules');
+  await button.click();
+  await page.keyboard.press('Escape');
+  assert.equal(await dialog.isVisible(),false);
+ }finally{
+  await page.evaluate(lang=>window.SKILanguage.set(lang),originalLanguage);
+  if(await dialog.isVisible())await dialog.locator('[data-close="piste-rules-modal"]').click();
+ }
+});
 await add('default 09:00-16:00 full day schedule and lunch',async()=>{
  await page.locator('#extra-options').evaluate(el=>el.open=true);
  await page.locator('#departure').fill('09:00');

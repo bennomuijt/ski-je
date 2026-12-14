@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="skije-build" content="7fccd8afae3d7dab938b0943">
+<meta name="skije-build" content="b7ff9340f2ede134e5859470">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07538c">
 <link rel="manifest" href="manifest.webmanifest?v=4514">
@@ -245,6 +245,7 @@ body.legal-open{overflow:hidden}
 <div class="hero-actions" id="skije-hero-actions">
   <button class="hero-mini" type="button" id="open-sos">&#128680; SOS</button>
   <button class="hero-mini" type="button" id="share-location-hero">📤 Deel mijn locatie</button>
+  <button class="hero-mini" type="button" id="open-piste-rules" aria-haspopup="dialog" aria-controls="piste-rules-modal" aria-label="10 FIS-pisteregels">ⓘ Pisteregels</button>
   <button class="hero-mini" type="button" id="group-quick">👥 Groep</button><button class="hero-mini" type="button" id="my-highlights-quick">🏆 Mijn highlights</button>
   <button class="hero-mini" type="button" id="power-quick" aria-label="Open energie-instellingen">&#9889; Zuinig</button>
   <span class="hero-connection" id="online-label" role="status">Verbinding controleren</span>
@@ -722,6 +723,25 @@ body.legal-open{overflow:hidden}
  <button type="button" class="btn secondary full" id="sos-coordinate">&#128205; GPS voor hulpdiensten tonen</button><p id="sos-position" role="status" class="gps-status">Wacht bij nood niet op GPS; bellen werkt ook zonder app.</p>
  <button type="button" class="btn secondary full" id="sos-copy">&#128203; Co&ouml;rdinaten kopi&euml;ren</button>
  <button type="button" class="btn full" id="share-location-sos">📤 Deel mijn locatie</button>
+ </div></div></div>
+<div class="utility-modal" id="piste-rules-modal" hidden role="dialog" aria-modal="true" aria-labelledby="piste-rules-title"><div class="utility-panel">
+ <div class="utility-head"><strong id="piste-rules-title">10 FIS-pisteregels</strong><button type="button" class="modal-close" data-close="piste-rules-modal" aria-label="Sluiten">&times;</button></div>
+ <div class="utility-content">
+  <p>Voor skiërs en snowboarders in Oostenrijk.</p>
+  <ol id="piste-rules-list" style="padding-left:1.5rem;line-height:1.5;display:grid;gap:10px">
+   <li>Respecteer anderen: breng niemand in gevaar en veroorzaak geen schade.</li>
+   <li>Beheers je snelheid: pas je manier van skiën of snowboarden aan je niveau, terrein, sneeuw, weer, zicht en drukte aan.</li>
+   <li>Kies je spoor: als je van achteren komt, mag je niemand vóór je in gevaar brengen.</li>
+   <li>Haal veilig in: laat aan alle kanten genoeg ruimte voor verwachte én onverwachte bewegingen.</li>
+   <li>Kijk bergop en bergaf voordat je invoegt, opnieuw vertrekt of bergop beweegt.</li>
+   <li>Stop alleen op een veilige plek: vermijd smalle of onoverzichtelijke stukken. Maak daar na een val zo snel mogelijk veilig ruimte.</li>
+   <li>Loop langs de zijkant van de piste, zowel bergop als bergaf.</li>
+   <li>Volg alle borden, markeringen, signalen en afsluitingen.</li>
+   <li>Verleen hulp bij een ongeval.</li>
+   <li>Wissel na een ongeval naam en adres uit als betrokkene of getuige, ongeacht wie verantwoordelijk is.</li>
+  </ol>
+  <p><strong>Bij nood: bergredding 140 of algemeen alarmnummer 112.</strong></p>
+  <p class="tiny"><a href="https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf" target="_blank" rel="noopener noreferrer">Officiële FIS-regels</a> · <a href="https://www.skiwelt.at/nl/veiligheid-in-de-skiwelt.html" target="_blank" rel="noopener noreferrer">Veiligheid in de SkiWelt</a></p>
  </div></div></div>
 <div class="utility-modal" id="return-home-modal" hidden role="dialog" aria-modal="true" aria-labelledby="return-home-title">
  <div class="utility-panel">

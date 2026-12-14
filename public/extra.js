@@ -70,6 +70,7 @@
  let latestPos=null;
  window.addEventListener('skije:gpsfix',e=>{latestPos=e.detail.position;});
  $('open-sos').addEventListener('click',()=>ownModal('sos-modal'));
+ $('open-piste-rules').addEventListener('click',()=>ownModal('piste-rules-modal'));
  function oneGPS({accuracy=false,maxAge=0,timeout=15000}={}){return new Promise((resolve,reject)=>{
   if(!navigator.geolocation){reject(new Error('Geen GPS beschikbaar'));return;}
   if(!window.isSecureContext){reject(new Error('HTTPS is vereist'));return;}
